@@ -1,0 +1,171 @@
+:root {
+    --bg-dark: #0c0f12;
+    --bg-card: #161a22;
+    --gold: #c5a880;
+    --text-light: #f4f4f5;
+    --text-muted: #8e929b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    background-image: radial-gradient(circle, rgba(22,26,34,0.3) 0%, rgba(12,15,18,0.9) 100%), 
+                      url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1000&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-light);
+    min-height: 100vh;
+    padding: 60px 20px;
+}
+
+.arena-container {
+    max-width: 960px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.arena-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.arena-header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.6rem;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+}
+
+.arena-header p {
+    color: var(--gold);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 6px;
+}
+
+/* Grid de Cards */
+.party-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+/* Card Individual */
+.hero-card {
+    background-color: var(--bg-card);
+    border: 2px solid var(--gold);
+    border-radius: 4px;
+    padding: 30px 24px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.hero-card__type {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.hero-card__name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.hero-card__level {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.hero-card__stat {
+    font-size: 0.9rem;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid rgba(197, 168, 128, 0.15);
+    margin-bottom: 24px;
+}
+
+.btn-attack {
+    font-family: 'Cinzel', serif;
+    background: linear-gradient(135deg, #e5c090 0%, #c5a880 100%);
+    color: #000;
+    border: 1px solid #fff;
+    padding: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+}
+
+.btn-attack:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(197, 168, 128, 0.3);
+}
+
+/* Painel de Log */
+.log-panel {
+    background-color: #090b0e;
+    border: 1px solid rgba(197, 168, 128, 0.3);
+    border-radius: 4px;
+    padding: 24px;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+}
+
+.log-panel__title {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgba(197, 168, 128, 0.2);
+    padding-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.log-panel__content {
+    max-height: 180px;
+    overflow-y: auto;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.95rem;
+    color: #34d399; /* Verde clássico de console */
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.log-placeholder {
+    color: var(--text-muted);
+    font-family: 'Inter', sans-serif;
+    font-style: italic;
+}
+
+.log-entry {
+    animation: slideIn 0.2s ease-out;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
